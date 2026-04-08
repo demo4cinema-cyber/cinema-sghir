@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سينما صغير - أفلام أون لاين</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0f0f0f;
+            color: #fff;
+        }
+        
+        header {
+            background: linear-gradient(to bottom, #1a1a1a 0%, transparent 100%);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: 0.3s;
+        }
+        
+        header.scrolled {
+            background: #1a1a1a;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #f5c518;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #f5c518;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .user-menu .btn {
+            padding: 8px 20px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .user-menu .btn-outline {
+            background: transparent;
+            border: 2px solid #f5c518;
+            color: #f5c518;
+        }
+        
+        .user-menu .btn-primary {
+            background: #f5c518;
+            color: #000;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #f5c518;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .hero {
+            height: 80vh;
+            background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, transparent 100%),
+                        url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+            margin-bottom: 50px;
+        }
+        
+        .hero-content {
+            max-width: 600px;
+        }
+        
+        .hero-title {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .hero-title span {
+            color: #f5c518;
+        }
+        
+        .hero-description {
+            font-size: 18px;
+            color: #ccc;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .hero-btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .hero-btn-primary {
+            background: #f5c518;
+            color: #000;
+        }
+        
+        .hero-btn-outline {
+            border: 2px solid #fff;
+            color: #fff;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 50px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            color: #f5c518;
+        }
+        
+        .view-all {
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .category-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .category-tab {
+            padding: 10px 25px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .category-tab:hover,
+        .category-tab.active {
+            background: #f5c518;
+            color: #000;
+            border-color: #f5c518;
+        }
+        
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .movie-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .movie-card:hover {
+            transform: translateY(-10px);
+            border-color: #f5c518;
+        }
+        
+        .movie-poster {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+        
+        .movie-info {
+            padding: 15px;
+        }
+        
+        .movie-title {
+            font-size: 16px;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .movie-meta {
+            display: flex;
+            gap: 10px;
+            color: #aaa;
+            font-size: 12px;
+        }
+        
+        .movie-badge {
+            background: #f5c518;
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: bold;
+        }
+        
+        .live-tv-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 1px solid #333;
+        }
+        
+        .live-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .live-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .live-title h2 {
+            font-size: 28px;
+            color: #f5c518;
+        }
+        
+        .live-badge {
+            background: #ff4757;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .live-badge::before {
+            content: "●";
+            font-size: 18px;
+            animation: blink 1s infinite;
+        }
+        
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .channel-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.3s;
+        }
+        
+        .channel-card:hover {
+            transform: translateY(-5px);
+            border-color: #f5c518;
+            box-shadow: 0 10px 30px rgba(245, 197, 24, 0.2);
+        }
+        
+        .channel-preview {
+            position: relative;
+            height: 160px;
+            background: linear-gradient(45deg, #333, #1a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .channel-logo-container {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            border: 3px solid #f5c518;
+            overflow: hidden;
+        }
+        
+        .channel-logo {
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+        }
+        
+        .live-indicator {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff4757;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .live-indicator::before {
+            content: "●";
+            font-size: 14px;
+            animation: blink 1s infinite;
+        }
+        
+        .channel-info {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .channel-name {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #f5c518;
+        }
+        
+        .channel-name-ar {
+            font-size: 18px;
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+        
+        .current-program {
+            background: rgba(255,255,255,0.05);
+            padding: 12px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .program-label {
+            color: #aaa;
+        }
+        
+        .program-name {
+            color: #f5c518;
+            font-weight: bold;
+        }
+        
+        .watch-live-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #f5c518 0%, #ffd700 100%);
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .watch-live-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(245, 197, 24, 0.4);
+        }
+        
+        .player-container {
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            display: none;
+        }
+        
+        .player-container.active {
+            display: block;
+        }
+        
+        .player-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+        }
+        
+        .player-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .close-player-btn {
+            width: 100%;
+            padding: 10px;
+            background: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        
+        .more-channels {
+            text-align: center;
+            margin-top: 20px;
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        .more-channels i {
+            color: #f5c518;
+            margin: 0 5px;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .subscription-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+            margin: 50px 0;
+        }
+        
+        .banner-title {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .banner-text {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .banner-btn {
+            background: #f5c518;
+            color: #000;
+            padding: 15px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            display: inline-block;
+            cursor: pointer;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 100px;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #333;
+            border-top-color: #f5c518;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        footer {
+            background: #1a1a1a;
+            padding: 50px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-column h4 {
+            color: #f5c518;
+            margin-bottom: 20px;
+        }
+        
+        .footer-column a {
+            color: #aaa;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a:hover {
+            color: #f5c518;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #333;
+            color: #aaa;
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero {
+                padding: 0 20px;
+                height: 60vh;
+            }
+            .hero-title {
+                font-size: 32px;
+            }
+            .container {
+                padding: 0 20px;
+            }
+            .movies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+            .live-tv-section {
+                padding: 20px;
+            }
+            .live-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .channels-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <a href="index-firebase.html" class="logo">🎬 سينما صغير</a>
+        
+        <div class="nav-links">
+            <a href="index-firebase.html" class="active">الرئيسية</a>
+            <a href="category.html?type=movies">أفلام</a>
+            <a href="category.html?type=series">مسلسلات</a>
+            <a href="category.html?type=new">جديد</a>
+        </div>
+        
+        <div class="user-menu" id="userMenu">
+            <div class="spinner" style="width: 20px; height: 20px;"></div>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title"><span>سينما صغير</span> - أفلامك المفضلة</h1>
+            <p class="hero-description">استمتع بمشاهدة أحدث الأفلام والمسلسلات بجودة عالية. سجل دخولك الآن لحفظ مفضلتك وسجل المشاهدة.</p>
+            <div class="hero-buttons">
+                <a href="login-firebase.html" class="hero-btn hero-btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </a>
+                <a href="register-firebase.html" class="hero-btn hero-btn-outline">
+                    <i class="fas fa-user-plus"></i> إنشاء حساب
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <main class="container">
+        <div class="section-header" id="movies-section">
+            <h2 class="section-title"><i class="fas fa-film"></i> أحدث الأفلام</h2>
+            <a href="category.html?type=movies" class="view-all">عرض الكل <i class="fas fa-arrow-left"></i></a>
+        </div>
+        
+        <div class="category-tabs" id="categoryTabs"></div>
+        
+        <div class="movies-grid" id="moviesGrid">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>جاري تحميل الأفلام...</p>
+            </div>
+        </div>
+        
+        <!-- Live TV Section -->
+        <div class="live-tv-section">
+            <div class="live-header">
+                <div class="live-title">
+                    <h2><i class="fas fa-tv"></i> البث المباشر</h2>
+                    <span class="live-badge">مباشر الآن</span>
+                </div>
+                <div class="tunisia-flag" style="display: flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-flag"></i>
+                    <span>قنوات تونسية</span>
+                </div>
+            </div>
+            
+            <div class="channels-grid">
+                <div class="channel-card" data-channel="alhiwar">
+                    <div class="channel-preview">
+                        <span class="live-indicator">مباشر</span>
+                        <div class="channel-logo-container">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23333'/%3E%3Ctext x='15' y='60' font-family='Arial' font-size='20' fill='%23f5c518'%3Eالحوار%3C/text%3E%3Ctext x='25' y='80' font-family='Arial' font-size='20' fill='%23f5c518'%3Eالتونسي%3C/text%3E%3C/svg%3E" alt="الحوار التونسي" class="channel-logo">
+                        </div>
+                    </div>
+                    <div class="channel-info">
+                        <div class="channel-name">Al Hiwar Ettounsi</div>
+                        <div class="channel-name-ar">قناة الحوار التونسي</div>
+                        <div class="current-program">
+                            <span class="program-label">البرنامج الحالي:</span>
+                            <span class="program-name">برنامج مباشر</span>
+                        </div>
+                        <button class="watch-live-btn" onclick="openPlayer('alhiwar')">
+                            <i class="fas fa-play"></i> مشاهدة البث المباشر
+                        </button>
+                        <div id="player-alhiwar" class="player-container">
+                            <div class="player-wrapper">
+                                <iframe src="https://ok.ru/videoembed/12580732542613" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+                            </div>
+                            <button class="close-player-btn" onclick="closePlayer('alhiwar')">إغلاق المشغل</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="channel-card" data-channel="nessma">
+                    <div class="channel-preview">
+                        <span class="live-indicator">مباشر</span>
+                        <div class="channel-logo-container">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ff6b6b'/%3E%3Ctext x='15' y='60' font-family='Arial' font-size='28' font-weight='bold' fill='white'%3ENessma%3C/text%3E%3C/svg%3E" alt="نسمة" class="channel-logo">
+                        </div>
+                    </div>
+                    <div class="channel-info">
+                        <div class="channel-name">Nessma TV</div>
+                        <div class="channel-name-ar">قناة نسمة</div>
+                        <div class="current-program">
+                            <span class="program-label">البرنامج الحالي:</span>
+                            <span class="program-name">برنامج مباشر</span>
+                        </div>
+                        <button class="watch-live-btn" onclick="openPlayer('nessma')">
+                            <i class="fas fa-play"></i> مشاهدة البث المباشر
+                        </button>
+                        <div id="player-nessma" class="player-container">
+                            <div class="player-wrapper">
+                                <iframe src="https://ok.ru/videoembed/12580315537045?nochat=1" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+                            </div>
+                            <button class="close-player-btn" onclick="closePlayer('nessma')">إغلاق المشغل</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="more-channels">
+                <i class="fas fa-star"></i> المزيد من القنوات التونسية قريباً <i class="fas fa-star"></i>
+            </div>
+        </div>
+        
+        <div class="section-header">
+            <h2 class="section-title"><i class="fas fa-fire"></i> الأكثر مشاهدة</h2>
+        </div>
+        
+        <div class="movies-grid" id="trendingGrid">
+            <div class="loading"><div class="spinner"></div><p>جاري التحميل...</p></div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>سينما صغير</h4>
+                <a href="index-firebase.html">الرئيسية</a>
+                <a href="about.html">من نحن</a>
+                <a href="contact.html">اتصل بنا</a>
+                <a href="terms.html">الشروط والأحكام</a>
+            </div>
+            <div class="footer-column">
+                <h4>الأقسام</h4>
+                <a href="category.html?type=movies">أفلام</a>
+                <a href="category.html?type=series">مسلسلات</a>
+                <a href="category.html?type=new">جديد</a>
+                <a href="category.html?type=popular">الأكثر مشاهدة</a>
+            </div>
+            <div class="footer-column">
+                <h4>الدعم</h4>
+                <a href="help.html">مساعدة</a>
+                <a href="faq.html">الأسئلة الشائعة</a>
+                <a href="privacy.html">سياسة الخصوصية</a>
+            </div>
+            <div class="footer-column">
+                <h4>تابعنا</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>جميع الحقوق محفوظة لموقع سينما صغير © 2025</p>
+        </div>
+    </footer>
+    
+    <script type="module">
+        import { auth, onAuthStateChanged, signOut } from './firebase-config.js';
+        import { getAllMovies, getTrendingMovies, incrementMovieViews } from './firebase-service.js';
+        
+        // دوال البث المباشر
+        window.openPlayer = function(channel) {
+            const allPlayers = document.querySelectorAll('.player-container');
+            allPlayers.forEach(player => player.classList.remove('active'));
+            const player = document.getElementById(`player-${channel}`);
+            if (player) player.classList.add('active');
+        };
+        
+        window.closePlayer = function(channel) {
+            const player = document.getElementById(`player-${channel}`);
+            if (player) player.classList.remove('active');
+        };
+        
+        // عناصر الصفحة
+        const header = document.getElementById('header');
+        const userMenu = document.getElementById('userMenu');
+        const categoryTabs = document.getElementById('categoryTabs');
+        const moviesGrid = document.getElementById('moviesGrid');
+        const trendingGrid = document.getElementById('trendingGrid');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+        
+        // تحديث قائمة المستخدم
+        function updateUserMenu(user) {
+            if (user) {
+                const initial = user.email ? user.email.charAt(0).toUpperCase() : 'U';
+                userMenu.innerHTML = `
+                    <div class="user-profile" style="display: flex; align-items: center; gap: 10px; cursor: pointer;" onclick="window.location.href='profile-firebase.html'">
+                        <div class="user-avatar">${initial}</div>
+                        <span>${user.email.split('@')[0]}</span>
+                    </div>
+                `;
+            } else {
+                userMenu.innerHTML = `
+                    <a href="login-firebase.html" class="btn btn-outline">دخول</a>
+                    <a href="register-firebase.html" class="btn btn-primary">اشتراك</a>
+                `;
+            }
+        }
+        
+        // عرض التصنيفات
+        async function displayCategories() {
+            const categories = [
+                { id: 'all', name: 'الكل' },
+                { id: 'action', name: 'أكشن' },
+                { id: 'comedy', name: 'كوميدي' },
+                { id: 'drama', name: 'دراما' },
+                { id: 'horror', name: 'رعب' },
+                { id: 'sci-fi', name: 'خيال علمي' },
+                { id: 'romance', name: 'رومانسي' }
+            ];
+            
+            categoryTabs.innerHTML = categories.map(cat => `
+                <div class="category-tab ${cat.id === 'all' ? 'active' : ''}" data-category="${cat.id}">${cat.name}</div>
+            `).join('');
+            
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.addEventListener('click', async function() {
+                    document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    const categoryId = this.dataset.category;
+                    await displayMovies(categoryId);
+                });
+            });
+        }
+        
+        // عرض الأفلام
+        async function displayMovies(categoryId = 'all') {
+            moviesGrid.innerHTML = '<div class="loading"><div class="spinner"></div><p>جاري تحميل الأفلام...</p></div>';
+            
+            let movies = await getAllMovies();
+            if (categoryId !== 'all') {
+                movies = movies.filter(m => m.category === categoryId);
+            }
+            
+            if (movies.length === 0) {
+                moviesGrid.innerHTML = '<div class="loading"><p>لا توجد أفلام في هذا التصنيف</p></div>';
+                return;
+            }
+            
+            moviesGrid.innerHTML = movies.slice(0, 12).map(movie => `
+                <div class="movie-card" onclick="window.location.href='movie-firebase.html?id=${movie.id}'">
+                    <img src="${movie.image}" alt="${movie.title}" class="movie-poster" loading="lazy" onerror="this.src='https://via.placeholder.com/300x450/333/f5c518?text=${encodeURIComponent(movie.title)}'">
+                    <div class="movie-info">
+                        <h3 class="movie-title">${movie.title}</h3>
+                        <div class="movie-meta">
+                            <span>${movie.year}</span>
+                            <span>${movie.quality}</span>
+                            ${movie.isNew ? '<span class="movie-badge">جديد</span>' : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // عرض الأفلام الرائجة
+        async function displayTrending() {
+            const movies = await getTrendingMovies(6);
+            trendingGrid.innerHTML = movies.map(movie => `
+                <div class="movie-card" onclick="window.location.href='movie-firebase.html?id=${movie.id}'">
+                    <img src="${movie.image}" alt="${movie.title}" class="movie-poster" loading="lazy" onerror="this.src='https://via.placeholder.com/300x450/333/f5c518?text=${encodeURIComponent(movie.title)}'">
+                    <div class="movie-info">
+                        <h3 class="movie-title">${movie.title}</h3>
+                        <div class="movie-meta">
+                            <span>${movie.year}</span>
+                            <span>${movie.quality}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // مراقبة حالة تسجيل الدخول
+        onAuthStateChanged(auth, (user) => {
+            updateUserMenu(user);
+        });
+        
+        // تهيئة الصفحة
+        async function init() {
+            await displayCategories();
+            await displayMovies();
+            await displayTrending();
+        }
+        
+        init();
+        
+        // تحديث البرامج الحالية
+        setInterval(() => {
+            const programs = ['نشرة الأخبار', 'برنامج صباح الخير', 'مسلسل تونسي', 'برنامج حواري', 'أخبار الرياضة'];
+            document.querySelectorAll('.program-name').forEach(program => {
+                program.textContent = programs[Math.floor(Math.random() * programs.length)];
+            });
+        }, 30000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سياسة الخصوصية - سينما صغير</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* تنسيق الهيدر */
+        header {
+            background-color: #1a1a1a;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f5c518;
+            box-shadow: 0 2px 10px rgba(245, 197, 24, 0.1);
+        }
+        
+        .logo a {
+            color: #f5c518;
+            text-decoration: none;
+            font-size: 28px;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(245, 197, 24, 0.3);
+        }
+        
+        .home-link {
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            background: #333;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+        
+        .home-link:hover {
+            background: #f5c518;
+            color: #000;
+        }
+        
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+        
+        /* بطاقة المحتوى */
+        .privacy-card {
+            background: #1a1a1a;
+            border-radius: 30px;
+            padding: 50px;
+            border: 2px solid #333;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* تأثير زخرفي */
+        .privacy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #f5c518 0%, transparent 100%);
+            opacity: 0.1;
+            border-radius: 0 0 0 150px;
+        }
+        
+        /* العنوان الرئيسي */
+        h1 {
+            font-size: 42px;
+            color: #f5c518;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        h1 i {
+            margin-left: 10px;
+            background: #333;
+            padding: 15px;
+            border-radius: 50%;
+            color: #f5c518;
+        }
+        
+        /* الخط الفاصل */
+        .divider {
+            width: 100px;
+            height: 4px;
+            background: #f5c518;
+            margin: 20px auto 40px;
+            border-radius: 2px;
+        }
+        
+        /* الأقسام */
+        .privacy-section {
+            background: #222;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+        
+        .privacy-section:hover {
+            transform: translateX(-5px);
+            border-color: #f5c518;
+            box-shadow: 0 5px 20px rgba(245, 197, 24, 0.1);
+        }
+        
+        /* عنوان القسم */
+        .section-title {
+            font-size: 24px;
+            color: #f5c518;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-title i {
+            font-size: 28px;
+            background: #333;
+            padding: 10px;
+            border-radius: 50%;
+        }
+        
+        /* نص القسم */
+        .section-content {
+            color: #ccc;
+            line-height: 1.8;
+            font-size: 16px;
+            padding-right: 50px;
+        }
+        
+        .section-content p {
+            margin-bottom: 15px;
+        }
+        
+        /* نقاط مهمة */
+        .highlight-box {
+            background: #333;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border-right: 4px solid #f5c518;
+        }
+        
+        .highlight-box i {
+            color: #f5c518;
+            margin-left: 10px;
+        }
+        
+        /* زر العودة */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 40px;
+            background: #f5c518;
+            color: #000;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 30px 0 0;
+            transition: 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #ffd700;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(245, 197, 24, 0.3);
+        }
+        
+        /* تاريخ التحديث */
+        .update-date {
+            text-align: center;
+            color: #aaa;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            font-size: 14px;
+        }
+        
+        .update-date i {
+            color: #f5c518;
+            margin-left: 5px;
+        }
+        
+        /* تنسيق الفوتر */
+        footer {
+            background-color: #1a1a1a;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            border-top: 1px solid #333;
+        }
+        
+        footer p {
+            color: #aaa;
+        }
+        
+        /* للشاشات الصغيرة */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+            
+            .privacy-card {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 32px;
+            }
+            
+            .section-title {
+                font-size: 20px;
+            }
+            
+            .section-content {
+                padding-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header>
+        <div class="logo">
+            <a href="index.html">🎬 سينما صغير</a>
+        </div>
+        <a href="index.html" class="home-link">
+            <i class="fas fa-home"></i> الرئيسية
+        </a>
+    </header>
+    
+    <!-- المحتوى الرئيسي -->
+    <div class="container">
+        <div class="privacy-card">
+            <!-- العنوان -->
+            <h1>
+                <i class="fas fa-shield-alt"></i>
+                سياسة الخصوصية
+            </h1>
+            <div class="divider"></div>
+            
+            <!-- قسم المعلومات -->
+            <div class="privacy-section">
+                <div class="section-title">
+                    <i class="fas fa-database"></i>
+                    <span>المعلومات التي نجمعها</span>
+                </div>
+                <div class="section-content">
+                    <div class="highlight-box">
+                        <i class="fas fa-check-circle"></i>
+                        <strong>نحن لا نجمع أي معلومات شخصية عنك.</strong>
+                    </div>
+                    <p>كل ما تشاهده في الموقع يتم حفظه محلياً على جهازك فقط باستخدام خاصية التخزين المحلي (Local Storage) في المتصفح. هذا يعني أن:</p>
+                    <ul style="margin-right: 20px; margin-top: 10px;">
+                        <li>✅ سجل المشاهدة يبقى على جهازك</li>
+                        <li>✅ قائمة المفضلة تبقى على جهازك</li>
+                        <li>✅ إعداداتك تبقى على جهازك</li>
+                        <li>❌ لا نستطيع الوصول إلى هذه البيانات</li>
+                        <li>❌ لا نشاركها مع أي طرف ثالث</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- قسم كيفية الاستخدام -->
+            <div class="privacy-section">
+                <div class="section-title">
+                    <i class="fas fa-cogs"></i>
+                    <span>كيف نستخدم معلوماتك</span>
+                </div>
+                <div class="section-content">
+                    <p>المعلومات المخزنة محلياً على جهازك تستخدم فقط لتحسين تجربتك في الموقع:</p>
+                    <div style="display: grid; gap: 15px; margin-top: 20px;">
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <i class="fas fa-history" style="color: #f5c518;"></i>
+                            <span>عرض سجل المشاهدة الخاص بك</span>
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <i class="fas fa-heart" style="color: #f5c518;"></i>
+                            <span>حفظ الأفلام المفضلة لديك</span>
+                        </div>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <i class="fas fa-sliders-h" style="color: #f5c518;"></i>
+                            <span>تذكر إعداداتك وتفضيلاتك</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قسم ملفات تعريف الارتباط -->
+            <div class="privacy-section">
+                <div class="section-title">
+                    <i class="fas fa-cookie-bite"></i>
+                    <span>ملفات تعريف الارتباط (Cookies)</span>
+                </div>
+                <div class="section-content">
+                    <p>قد نستخدم ملفات تعريف الارتباط لتحسين تجربتك. هذه الملفات تساعد في:</p>
+                    <ul style="margin-right: 20px; margin-top: 10px; margin-bottom: 15px;">
+                        <li>تذكر تفضيلاتك عند العودة للموقع</li>
+                        <li>تحسين سرعة وأداء الموقع</li>
+                        <li>تحليل كيفية استخدام الموقع (بدون تحديد هويتك)</li>
+                    </ul>
+                    <p class="highlight-box" style="margin-top: 15px;">
+                        <i class="fas fa-info-circle"></i>
+                        يمكنك تعطيل ملفات تعريف الارتباط من إعدادات المتصفح في أي وقت.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- قسم التغييرات -->
+            <div class="privacy-section">
+                <div class="section-title">
+                    <i class="fas fa-sync-alt"></i>
+                    <span>التغييرات على سياسة الخصوصية</span>
+                </div>
+                <div class="section-content">
+                    <p>قد نقوم بتحديث سياسة الخصوصية من وقت لآخر لتعكس:</p>
+                    <ul style="margin-right: 20px; margin-top: 10px;">
+                        <li>تحسينات في طريقة عمل الموقع</li>
+                        <li>إضافة ميزات جديدة</li>
+                        <li>متطلبات قانونية أو تنظيمية</li>
+                    </ul>
+                    <p class="highlight-box" style="margin-top: 15px;">
+                        <i class="fas fa-bell"></i>
+                        سنقوم بإشعارك بأي تغييرات مهمة عبر تحديث تاريخ آخر تعديل في أسفل الصفحة.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- ملخص سريع -->
+            <div style="background: linear-gradient(135deg, #f5c518 0%, #ffd700 100%); color: #000; border-radius: 15px; padding: 20px; text-align: center; margin: 30px 0;">
+                <i class="fas fa-lock" style="font-size: 40px; margin-bottom: 10px;"></i>
+                <h3 style="margin-bottom: 10px;">الخصوصية أولاً</h3>
+                <p style="opacity: 0.9;">بياناتك تبقى على جهازك. نحن لا نراك، لا نعرفك، لا نخزن عنك شيئاً.</p>
+            </div>
+            
+            <!-- زر العودة -->
+            <div style="text-align: center;">
+                <a href="index.html" class="back-btn">
+                    <i class="fas fa-arrow-right"></i>
+                    العودة للرئيسية
+                </a>
+            </div>
+            
+            <!-- تاريخ التحديث -->
+            <div class="update-date">
+                <i class="fas fa-calendar-alt"></i>
+                آخر تحديث: 20 فبراير 2025
+            </div>
+        </div>
+    </div>
+    
+    <!-- الفوتر -->
+    <footer>
+        <p>جميع الحقوق محفوظة لموقع سينما صغير © 2025</p>
+    </footer>
+</body>
+</html>

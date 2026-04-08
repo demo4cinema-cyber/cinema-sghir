@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - سينما صغير</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .register-container {
+            background: #1a1a1a;
+            border-radius: 30px;
+            padding: 50px;
+            width: 100%;
+            max-width: 450px;
+            border: 2px solid #333;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo a {
+            color: #f5c518;
+            font-size: 32px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        h2 {
+            color: #f5c518;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #ccc;
+            margin-bottom: 8px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background: #333;
+            border: 2px solid #444;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #f5c518;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #f5c518;
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        
+        .btn:hover {
+            background: #ffd700;
+            transform: translateY(-2px);
+        }
+        
+        .btn-google {
+            background: #fff;
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-google:hover {
+            background: #f0f0f0;
+        }
+        
+        .btn-google i {
+            color: #DB4437;
+            font-size: 20px;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 25px 0;
+            color: #aaa;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #444;
+        }
+        
+        .divider span {
+            margin: 0 10px;
+            font-size: 14px;
+        }
+        
+        .alert {
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .alert-danger {
+            background: #f56565;
+            color: #fff;
+        }
+        
+        .alert-success {
+            background: #48bb78;
+            color: #fff;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #aaa;
+        }
+        
+        .login-link a {
+            color: #f5c518;
+            text-decoration: none;
+        }
+        
+        .back-home {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .back-home a {
+            color: #aaa;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="logo">
+            <a href="index-firebase.html">🎬 سينما صغير</a>
+        </div>
+        
+        <h2>إنشاء حساب جديد</h2>
+        
+        <div class="alert" id="alertMessage"></div>
+        
+        <!-- زر التسجيل بـ Google -->
+        <button id="googleRegisterBtn" class="btn btn-google">
+            <i class="fab fa-google"></i> التسجيل باستخدام Google
+        </button>
+        
+        <div class="divider">
+            <span>أو</span>
+        </div>
+        
+        <form id="registerForm">
+            <div class="form-group">
+                <label>الاسم</label>
+                <input type="text" class="form-control" id="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label>البريد الإلكتروني</label>
+                <input type="email" class="form-control" id="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label>كلمة المرور</label>
+                <input type="password" class="form-control" id="password" required>
+            </div>
+            
+            <div class="form-group">
+                <label>تأكيد كلمة المرور</label>
+                <input type="password" class="form-control" id="confirmPassword" required>
+            </div>
+            
+            <button type="submit" class="btn">إنشاء حساب</button>
+        </form>
+        
+        <div class="login-link">
+            لديك حساب بالفعل؟ <a href="login-firebase.html">تسجيل الدخول</a>
+        </div>
+        
+        <div class="back-home">
+            <a href="index-firebase.html"><i class="fas fa-home"></i> العودة للرئيسية</a>
+        </div>
+    </div>
+    
+    <script type="module">
+        import { auth, createUserWithEmailAndPassword, updateProfile, signInWithPopup, googleProvider } from './firebase-config.js';
+        
+        const alertMessage = document.getElementById('alertMessage');
+        const googleRegisterBtn = document.getElementById('googleRegisterBtn');
+        
+        function showAlert(message, type = 'danger') {
+            alertMessage.textContent = message;
+            alertMessage.className = `alert alert-${type}`;
+            alertMessage.style.display = 'block';
+            setTimeout(() => {
+                alertMessage.style.display = 'none';
+            }, 3000);
+        }
+        
+        // التسجيل بـ Google
+        googleRegisterBtn.addEventListener('click', async () => {
+            try {
+                const result = await signInWithPopup(auth, googleProvider);
+                const user = result.user;
+                
+                localStorage.setItem('cinema_user', JSON.stringify({
+                    uid: user.uid,
+                    email: user.email,
+                    name: user.displayName || user.email.split('@')[0],
+                    photoURL: user.photoURL
+                }));
+                
+                showAlert(`مرحباً ${user.displayName || user.email}! تم إنشاء الحساب بنجاح`, 'success');
+                setTimeout(() => {
+                    window.location.href = 'user-dashboard.html';
+                }, 1500);
+                
+            } catch (error) {
+                console.error('خطأ:', error);
+                let message = 'حدث خطأ في التسجيل بـ Google';
+                if (error.code === 'auth/popup-closed-by-user') {
+                    message = 'تم إغلاق النافذة، حاول مرة أخرى';
+                } else if (error.code === 'auth/account-exists-with-different-credential') {
+                    message = 'يوجد حساب بهذا البريد الإلكتروني مسجل بطريقة مختلفة';
+                }
+                showAlert(message, 'danger');
+            }
+        });
+        
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                showAlert('كلمة المرور غير متطابقة', 'danger');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showAlert('كلمة المرور يجب أن تكون 6 أحرف على الأقل', 'danger');
+                return;
+            }
+            
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+                
+                await updateProfile(user, { displayName: name });
+                
+                localStorage.setItem('cinema_user', JSON.stringify({
+                    uid: user.uid,
+                    email: user.email,
+                    name: name
+                }));
+                
+                showAlert('تم إنشاء الحساب بنجاح! جاري التحويل...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'user-dashboard.html';
+                }, 2000);
+                
+            } catch (error) {
+                let message = 'حدث خطأ';
+                switch (error.code) {
+                    case 'auth/email-already-in-use':
+                        message = 'البريد الإلكتروني مستخدم بالفعل';
+                        break;
+                    case 'auth/invalid-email':
+                        message = 'البريد الإلكتروني غير صحيح';
+                        break;
+                    case 'auth/weak-password':
+                        message = 'كلمة المرور ضعيفة';
+                        break;
+                }
+                showAlert(message, 'danger');
+            }
+        });
+    </script>
+</body>
+</html>

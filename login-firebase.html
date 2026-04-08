@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - سينما صغير</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .login-container {
+            background: #1a1a1a;
+            border-radius: 30px;
+            padding: 50px;
+            width: 100%;
+            max-width: 450px;
+            border: 2px solid #333;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo a {
+            color: #f5c518;
+            font-size: 32px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        h2 {
+            color: #f5c518;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #ccc;
+            margin-bottom: 8px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background: #333;
+            border: 2px solid #444;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #f5c518;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #f5c518;
+            color: #000;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        
+        .btn:hover {
+            background: #ffd700;
+            transform: translateY(-2px);
+        }
+        
+        .btn-google {
+            background: #fff;
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-google:hover {
+            background: #f0f0f0;
+        }
+        
+        .btn-google i {
+            color: #DB4437;
+            font-size: 20px;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 25px 0;
+            color: #aaa;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #444;
+        }
+        
+        .divider span {
+            margin: 0 10px;
+            font-size: 14px;
+        }
+        
+        .alert {
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .alert-danger {
+            background: #f56565;
+            color: #fff;
+        }
+        
+        .alert-success {
+            background: #48bb78;
+            color: #fff;
+        }
+        
+        .toggle-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #aaa;
+        }
+        
+        .toggle-link a {
+            color: #f5c518;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .back-home {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .back-home a {
+            color: #aaa;
+            text-decoration: none;
+        }
+        
+        .back-home a:hover {
+            color: #f5c518;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <a href="index-firebase.html">🎬 سينما صغير</a>
+        </div>
+        
+        <h2 id="formTitle">تسجيل الدخول</h2>
+        
+        <div class="alert" id="alertMessage"></div>
+        
+        <button id="googleLoginBtn" class="btn btn-google">
+            <i class="fab fa-google"></i> تسجيل الدخول باستخدام Google
+        </button>
+        
+        <div class="divider">
+            <span>أو</span>
+        </div>
+        
+        <form id="authForm">
+            <div class="form-group">
+                <label>البريد الإلكتروني</label>
+                <input type="email" class="form-control" id="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label>كلمة المرور</label>
+                <input type="password" class="form-control" id="password" required>
+            </div>
+            
+            <div class="form-group" id="nameGroup" style="display: none;">
+                <label>الاسم</label>
+                <input type="text" class="form-control" id="name">
+            </div>
+            
+            <button type="submit" class="btn" id="submitBtn">تسجيل الدخول</button>
+        </form>
+        
+        <div class="toggle-link">
+            <span id="toggleText">ليس لديك حساب؟</span>
+            <a id="toggleLink">إنشاء حساب جديد</a>
+        </div>
+        
+        <div class="back-home">
+            <a href="index-firebase.html"><i class="fas fa-home"></i> العودة للرئيسية</a>
+        </div>
+    </div>
+    
+    <script type="module">
+        import { auth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, signInWithPopup, googleProvider, onAuthStateChanged } from './firebase-config.js';
+        
+        let isLogin = true;
+        
+        const formTitle = document.getElementById('formTitle');
+        const submitBtn = document.getElementById('submitBtn');
+        const toggleText = document.getElementById('toggleText');
+        const toggleLink = document.getElementById('toggleLink');
+        const nameGroup = document.getElementById('nameGroup');
+        const alertMessage = document.getElementById('alertMessage');
+        const googleLoginBtn = document.getElementById('googleLoginBtn');
+        
+        function showAlert(message, type = 'danger') {
+            alertMessage.textContent = message;
+            alertMessage.className = `alert alert-${type}`;
+            alertMessage.style.display = 'block';
+            setTimeout(() => {
+                alertMessage.style.display = 'none';
+            }, 4000);
+        }
+        
+        // التحقق من حالة تسجيل الدخول
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                const adminEmails = ['demo4cinema@gmail.com', 'admin@cinema.com'];
+                if (adminEmails.includes(user.email)) {
+                    window.location.href = 'admin-panel.html';
+                } else {
+                    window.location.href = 'user-dashboard.html';
+                }
+            }
+        });
+        
+        // تسجيل الدخول بـ Google
+        googleLoginBtn.addEventListener('click', async () => {
+            try {
+                console.log('بدء تسجيل الدخول بـ Google...');
+                const result = await signInWithPopup(auth, googleProvider);
+                const user = result.user;
+                console.log('تم تسجيل الدخول بنجاح:', user.email);
+                
+                localStorage.setItem('cinema_user', JSON.stringify({
+                    uid: user.uid,
+                    email: user.email,
+                    name: user.displayName || user.email.split('@')[0],
+                    photoURL: user.photoURL
+                }));
+                
+                showAlert(`مرحباً ${user.displayName || user.email}! تم تسجيل الدخول بنجاح`, 'success');
+                
+                const adminEmails = ['demo4cinema@gmail.com', 'admin@cinema.com'];
+                setTimeout(() => {
+                    if (adminEmails.includes(user.email)) {
+                        window.location.href = 'admin-panel.html';
+                    } else {
+                        window.location.href = 'user-dashboard.html';
+                    }
+                }, 1500);
+                
+            } catch (error) {
+                console.error('خطأ في تسجيل الدخول بـ Google:', error);
+                console.error('رمز الخطأ:', error.code);
+                console.error('رسالة الخطأ:', error.message);
+                
+                let message = 'حدث خطأ في تسجيل الدخول بـ Google';
+                if (error.code === 'auth/popup-closed-by-user') {
+                    message = 'تم إغلاق نافذة التسجيل، حاول مرة أخرى';
+                } else if (error.code === 'auth/account-exists-with-different-credential') {
+                    message = 'يوجد حساب بهذا البريد الإلكتروني مسجل بطريقة مختلفة. حاول تسجيل الدخول باستخدام البريد وكلمة المرور.';
+                } else if (error.code === 'auth/unauthorized-domain') {
+                    message = 'النطاق غير مصرح به. أضف نطاق موقعك في Firebase Console (Authorized domains)';
+                } else if (error.code === 'auth/operation-not-allowed') {
+                    message = 'تسجيل الدخول بـ Google غير مفعل. الرجاء تفعيله من لوحة تحكم Firebase.';
+                }
+                showAlert(message, 'danger');
+            }
+        });
+        
+        toggleLink.addEventListener('click', () => {
+            isLogin = !isLogin;
+            if (isLogin) {
+                formTitle.textContent = 'تسجيل الدخول';
+                submitBtn.textContent = 'تسجيل الدخول';
+                toggleText.textContent = 'ليس لديك حساب؟';
+                toggleLink.textContent = 'إنشاء حساب جديد';
+                nameGroup.style.display = 'none';
+            } else {
+                formTitle.textContent = 'إنشاء حساب جديد';
+                submitBtn.textContent = 'إنشاء حساب';
+                toggleText.textContent = 'لديك حساب بالفعل؟';
+                toggleLink.textContent = 'تسجيل الدخول';
+                nameGroup.style.display = 'block';
+            }
+        });
+        
+        document.getElementById('authForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const name = document.getElementById('name').value;
+            
+            try {
+                if (isLogin) {
+                    const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                    const user = userCredential.user;
+                    
+                    localStorage.setItem('cinema_user', JSON.stringify({
+                        uid: user.uid,
+                        email: user.email,
+                        name: user.displayName || email.split('@')[0]
+                    }));
+                    
+                    showAlert('تم تسجيل الدخول بنجاح!', 'success');
+                    
+                    const adminEmails = ['demo4cinema@gmail.com', 'admin@cinema.com'];
+                    setTimeout(() => {
+                        if (adminEmails.includes(email)) {
+                            window.location.href = 'admin-panel.html';
+                        } else {
+                            window.location.href = 'user-dashboard.html';
+                        }
+                    }, 1500);
+                } else {
+                    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                    const user = userCredential.user;
+                    
+                    if (name) {
+                        await updateProfile(user, { displayName: name });
+                    }
+                    
+                    localStorage.setItem('cinema_user', JSON.stringify({
+                        uid: user.uid,
+                        email: user.email,
+                        name: name || email.split('@')[0]
+                    }));
+                    
+                    showAlert('تم إنشاء الحساب بنجاح!', 'success');
+                    setTimeout(() => {
+                        window.location.href = 'user-dashboard.html';
+                    }, 1500);
+                }
+            } catch (error) {
+                let message = 'حدث خطأ';
+                switch (error.code) {
+                    case 'auth/invalid-email':
+                        message = 'البريد الإلكتروني غير صحيح';
+                        break;
+                    case 'auth/user-disabled':
+                        message = 'الحساب معطل';
+                        break;
+                    case 'auth/user-not-found':
+                        message = 'المستخدم غير موجود';
+                        break;
+                    case 'auth/wrong-password':
+                        message = 'كلمة المرور غير صحيحة';
+                        break;
+                    case 'auth/email-already-in-use':
+                        message = 'البريد الإلكتروني مستخدم بالفعل';
+                        break;
+                    case 'auth/weak-password':
+                        message = 'كلمة المرور ضعيفة (6 أحرف على الأقل)';
+                        break;
+                }
+                showAlert(message, 'danger');
+            }
+        });
+    </script>
+</body>
+</html>

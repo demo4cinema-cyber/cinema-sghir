@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مشاهدة فيلم - سينما صغير</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0f0f0f;
+            color: #fff;
+        }
+        
+        header {
+            background-color: #1a1a1a;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .logo a {
+            color: #f5c518;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: #f5c518;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #f5c518;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+        
+        .player-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+            padding: 30px 0;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .player-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            aspect-ratio: 16/9;
+            padding: 0 20px;
+        }
+        
+        .player-container {
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .player-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .servers-section {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 1px solid #333;
+        }
+        
+        .servers-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            color: #f5c518;
+        }
+        
+        .servers-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .server-btn {
+            background: #333;
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+        
+        .server-btn:hover {
+            background: #444;
+        }
+        
+        .server-btn.active {
+            background: #f5c518;
+            color: #000;
+        }
+        
+        .movie-details {
+            background: #1a1a1a;
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid #333;
+        }
+        
+        .movie-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .movie-title {
+            font-size: 28px;
+            color: #f5c518;
+        }
+        
+        .movie-title span {
+            font-size: 20px;
+            color: #aaa;
+        }
+        
+        .favorite-btn {
+            background: #333;
+            border: none;
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            transition: 0.3s;
+        }
+        
+        .favorite-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .favorite-btn.active {
+            background: #f5c518;
+            color: #000;
+        }
+        
+        .movie-meta {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .movie-meta span {
+            background: #333;
+            padding: 8px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        
+        .movie-description {
+            line-height: 1.8;
+            color: #ccc;
+            margin: 20px 0;
+            padding: 20px;
+            background: #222;
+            border-radius: 10px;
+            border-right: 4px solid #f5c518;
+        }
+        
+        .download-section {
+            margin: 30px 0;
+        }
+        
+        .download-section h3 {
+            color: #f5c518;
+            margin-bottom: 20px;
+        }
+        
+        .download-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .download-btn {
+            background: #333;
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+        
+        .download-btn:hover {
+            background: #f5c518;
+            color: #000;
+            transform: translateY(-2px);
+        }
+        
+        .similar-section {
+            margin-top: 40px;
+        }
+        
+        .similar-section h3 {
+            color: #f5c518;
+            margin-bottom: 20px;
+        }
+        
+        .similar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .similar-card {
+            background: #1a1a1a;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+        
+        .similar-card:hover {
+            transform: translateY(-5px);
+            border-color: #f5c518;
+        }
+        
+        .similar-card img {
+            width: 100%;
+            aspect-ratio: 2/3;
+            object-fit: cover;
+        }
+        
+        .similar-card .title {
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        .loading-container {
+            text-align: center;
+            padding: 100px 20px;
+            background: #1a1a1a;
+            border-radius: 15px;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #333;
+            border-top-color: #f5c518;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .error-page {
+            text-align: center;
+            padding: 100px 20px;
+            background: #1a1a1a;
+            border-radius: 15px;
+        }
+        
+        .error-page i {
+            font-size: 80px;
+            color: #f5c518;
+            margin-bottom: 20px;
+        }
+        
+        .error-page h2 {
+            margin-bottom: 15px;
+        }
+        
+        .error-page a {
+            color: #f5c518;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        
+        .alert-message {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #f5c518;
+            color: #000;
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: none;
+            z-index: 1000;
+        }
+        
+        footer {
+            background-color: #1a1a1a;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            border-top: 1px solid #333;
+        }
+        
+        footer p {
+            color: #aaa;
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+            .movie-title {
+                font-size: 22px;
+            }
+            .movie-meta span {
+                padding: 5px 12px;
+                font-size: 12px;
+            }
+            .similar-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="index-firebase.html">🎬 سينما صغير</a>
+        </div>
+        <div class="user-menu" id="userMenu"></div>
+    </header>
+
+    <div class="container" id="movieDetailsContainer">
+        <div class="loading-container">
+            <div class="loading-spinner"></div>
+            <p>جاري تحميل الفيلم...</p>
+        </div>
+    </div>
+
+    <div class="alert-message" id="alertMessage">
+        <span id="alertText"></span>
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة لموقع سينما صغير © 2025</p>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, doc, getDoc, collection, getDocs, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAi8IdJVnkWoDHwdu0CUTAh5aMm0Gpr3Ao",
+            authDomain: "cinema-sghir.firebaseapp.com",
+            projectId: "cinema-sghir",
+            storageBucket: "cinema-sghir.firebasestorage.app",
+            messagingSenderId: "830030975696",
+            appId: "1:830030975696:web:a838d21cd1a134b29984d5"
+        };
+        
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        
+        // عناصر الصفحة
+        const urlParams = new URLSearchParams(window.location.search);
+        const movieId = urlParams.get('id');
+        const container = document.getElementById('movieDetailsContainer');
+        const userMenu = document.getElementById('userMenu');
+        const alertMessage = document.getElementById('alertMessage');
+        const alertText = document.getElementById('alertText');
+        
+        let currentUser = null;
+        let currentMovie = null;
+        
+        // ============ دوال مساعدة ============
+        
+        function showAlert(message, type = 'success') {
+            alertText.textContent = message;
+            alertMessage.style.backgroundColor = type === 'success' ? '#f5c518' : '#f56565';
+            alertMessage.style.display = 'block';
+            setTimeout(() => {
+                alertMessage.style.display = 'none';
+            }, 3000);
+        }
+        
+        function updateUserMenu(user) {
+            if (user) {
+                const initial = user.email ? user.email.charAt(0).toUpperCase() : 'U';
+                userMenu.innerHTML = `
+                    <div class="user-avatar" onclick="window.location.href='profile-firebase.html'">
+                        ${initial}
+                    </div>
+                `;
+            } else {
+                userMenu.innerHTML = `
+                    <a href="login-firebase.html" style="color: #f5c518; text-decoration: none;">
+                        <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                    </a>
+                `;
+            }
+        }
+        
+        // استخراج YouTube ID
+        function getYouTubeVideoId(url) {
+            if (!url) return 'dQw4w9WgXcQ';
+            const patterns = [
+                /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/,
+                /youtube\.com\/watch\?.*v=([^&\n?#]+)/
+            ];
+            for (const pattern of patterns) {
+                const match = url.match(pattern);
+                if (match) return match[1];
+            }
+            if (url.match(/^[a-zA-Z0-9_-]{11}$/)) return url;
+            return 'dQw4w9WgXcQ';
+        }
+        
+        // سيرفرات المشاهدة
+        const streamingServers = [
+            { name: 'سيرفر 1', icon: 'fa-server', getUrl: (videoId) => `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0` },
+            { name: 'سيرفر 2', icon: 'fa-cloud', getUrl: (videoId) => `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0` },
+            { name: 'سيرفر 3', icon: 'fa-database', getUrl: (videoId) => `https://www.youtube.com/embed/${videoId}?autoplay=0&rel=0` }
+        ];
+        
+        window.changeServer = function(videoId, serverIndex) {
+            const playerContainer = document.getElementById('moviePlayer');
+            if (!playerContainer) return;
+            const server = streamingServers[serverIndex];
+            playerContainer.innerHTML = `<iframe src="${server.getUrl(videoId)}" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" loading="lazy"></iframe>`;
+            document.querySelectorAll('.server-btn').forEach((btn, index) => {
+                if (index === serverIndex) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+            showAlert(`تم التبديل إلى ${server.name}`);
+        };
+        
+        // إضافة/إزالة من المفضلة
+        window.toggleFavorite = async function(movieId) {
+            if (!currentUser) {
+                showAlert('الرجاء تسجيل الدخول أولاً', 'danger');
+                setTimeout(() => window.location.href = 'login-firebase.html', 1500);
+                return;
+            }
+            
+            try {
+                const favoriteRef = doc(db, 'users', currentUser.uid, 'favorites', movieId);
+                const favoriteDoc = await getDoc(favoriteRef);
+                
+                if (favoriteDoc.exists()) {
+                    await deleteDoc(favoriteRef);
+                    showAlert('تمت الإزالة من المفضلة');
+                    document.getElementById('favoriteBtn').innerHTML = '<i class="far fa-heart"></i>';
+                    document.getElementById('favoriteBtn').classList.remove('active');
+                } else {
+                    await setDoc(favoriteRef, {
+                        movieId: movieId,
+                        addedAt: new Date().toISOString()
+                    });
+                    showAlert('تمت الإضافة إلى المفضلة');
+                    document.getElementById('favoriteBtn').innerHTML = '<i class="fas fa-heart"></i>';
+                    document.getElementById('favoriteBtn').classList.add('active');
+                }
+            } catch (error) {
+                console.error('خطأ:', error);
+                showAlert('حدث خطأ', 'danger');
+            }
+        };
+        
+        // إضافة إلى سجل المشاهدة
+        async function addToWatchHistory(movieId) {
+            if (!currentUser) return;
+            try {
+                const historyRef = collection(db, 'users', currentUser.uid, 'watchHistory');
+                const timestamp = new Date().toISOString();
+                await addDoc(historyRef, {
+                    movieId: movieId,
+                    watchedAt: timestamp
+                });
+            } catch (error) {
+                console.error('خطأ في إضافة سجل المشاهدة:', error);
+            }
+        }
+        
+        // زيادة عدد المشاهدات
+        async function incrementViews(movieId) {
+            try {
+                const movieRef = doc(db, 'movies', movieId);
+                const movieDoc = await getDoc(movieRef);
+                if (movieDoc.exists()) {
+                    const currentViews = movieDoc.data().views || 0;
+                    await updateDoc(movieRef, { views: currentViews + 1 });
+                }
+            } catch (error) {
+                console.error('خطأ في تحديث المشاهدات:', error);
+            }
+        }
+        
+        // التحقق من وجود الفيلم في المفضلة
+        async function checkIsFavorite(movieId) {
+            if (!currentUser) return false;
+            try {
+                const favoriteRef = doc(db, 'users', currentUser.uid, 'favorites', movieId);
+                const favoriteDoc = await getDoc(favoriteRef);
+                return favoriteDoc.exists();
+            } catch (error) {
+                return false;
+            }
+        }
+        
+        // عرض الأفلام المشابهة
+        async function displaySimilarMovies(currentMovie) {
+            try {
+                const moviesRef = collection(db, 'movies');
+                const snapshot = await getDocs(moviesRef);
+                const movies = [];
+                snapshot.forEach(doc => {
+                    movies.push({ id: doc.id, ...doc.data() });
+                });
+                
+                const similar = movies
+                    .filter(m => m.category === currentMovie.category && m.id !== currentMovie.id)
+                    .slice(0, 6);
+                
+                if (similar.length === 0) return '';
+                
+                return `
+                    <div class="similar-section">
+                        <h3><i class="fas fa-film"></i> أفلام مشابهة</h3>
+                        <div class="similar-grid">
+                            ${similar.map(m => `
+                                <div class="similar-card" onclick="window.location.href='movie-firebase.html?id=${m.id}'">
+                                    <img src="${m.image || 'https://via.placeholder.com/300x450/333/f5c518?text=No+Image'}" alt="${m.title}" loading="lazy">
+                                    <div class="title">${m.title}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                console.error('خطأ:', error);
+                return '';
+            }
+        }
+        
+        // عرض روابط التحميل
+        function renderDownloadLinks(downloads) {
+            if (!downloads || Object.keys(downloads).length === 0) return '';
+            return `
+                <div class="download-section">
+                    <h3><i class="fas fa-download"></i> روابط التحميل</h3>
+                    <div class="download-links">
+                        ${Object.entries(downloads).map(([quality, link]) => `
+                            <a href="${link}" class="download-btn" target="_blank" rel="noopener noreferrer">
+                                <i class="fas fa-download"></i> تحميل ${quality}
+                            </a>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        
+        function renderServers(videoId) {
+            return `
+                <div class="servers-section">
+                    <div class="servers-title"><i class="fas fa-server"></i><span>سيرفرات المشاهدة</span></div>
+                    <div class="servers-grid">
+                        ${streamingServers.map((server, index) => `
+                            <button class="server-btn ${index === 0 ? 'active' : ''}" onclick="changeServer('${videoId}', ${index})">
+                                <i class="fas ${server.icon}"></i> ${server.name}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        
+        // تحميل الفيلم
+        async function loadMovie() {
+            if (!movieId) {
+                container.innerHTML = `
+                    <div class="error-page">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h2>الفيلم غير موجود</h2>
+                        <p>لم يتم تحديد معرف الفيلم</p>
+                        <a href="index-firebase.html">العودة للرئيسية</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            try {
+                // جلب الفيلم من Firebase باستخدام المعرف
+                const movieRef = doc(db, 'movies', movieId);
+                const movieDoc = await getDoc(movieRef);
+                
+                if (!movieDoc.exists()) {
+                    container.innerHTML = `
+                        <div class="error-page">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h2>الفيلم غير موجود</h2>
+                            <p>لا يوجد فيلم بهذا المعرف: ${movieId}</p>
+                            <a href="index-firebase.html">العودة للرئيسية</a>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                currentMovie = { id: movieDoc.id, ...movieDoc.data() };
+                document.title = `${currentMovie.title} (${currentMovie.year}) - مشاهدة فيلم`;
+                
+                const videoId = getYouTubeVideoId(currentMovie.videoUrl);
+                let isFav = false;
+                
+                if (currentUser) {
+                    await incrementViews(movieId);
+                    await addToWatchHistory(movieId);
+                    isFav = await checkIsFavorite(movieId);
+                }
+                
+                container.innerHTML = `
+                    <a href="index-firebase.html" class="back-btn">
+                        <i class="fas fa-arrow-right"></i> العودة للرئيسية
+                    </a>
+                    
+                    <div class="player-section">
+                        <div class="player-wrapper">
+                            <div class="player-container" id="moviePlayer">
+                                <iframe src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0" 
+                                        allowfullscreen
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                        loading="lazy"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    ${renderServers(videoId)}
+                    
+                    <div class="movie-details">
+                        <div class="movie-header">
+                            <h1 class="movie-title">${currentMovie.title} <span>(${currentMovie.year})</span></h1>
+                            ${currentUser ? `
+                                <button class="favorite-btn ${isFav ? 'active' : ''}" id="favoriteBtn" onclick="toggleFavorite('${movieId}')">
+                                    <i class="${isFav ? 'fas' : 'far'} fa-heart"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                        
+                        <div class="movie-meta">
+                            <span><i class="fas fa-tag"></i> ${currentMovie.quality || 'HD'}</span>
+                            <span><i class="fas fa-film"></i> ${currentMovie.category_ar || currentMovie.category}</span>
+                            <span><i class="fas fa-calendar"></i> ${currentMovie.year}</span>
+                            ${currentMovie.views ? `<span><i class="fas fa-eye"></i> ${currentMovie.views} مشاهدة</span>` : ''}
+                        </div>
+                        
+                        <div class="movie-description">
+                            <i class="fas fa-quote-right" style="color: #f5c518; margin-left: 10px;"></i>
+                            ${currentMovie.description || 'لا يوجد وصف لهذا الفيلم'}
+                        </div>
+                        
+                        ${renderDownloadLinks(currentMovie.downloads)}
+                    </div>
+                    
+                    ${await displaySimilarMovies(currentMovie)}
+                `;
+                
+            } catch (error) {
+                console.error('خطأ في تحميل الفيلم:', error);
+                container.innerHTML = `
+                    <div class="error-page">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <h2>حدث خطأ</h2>
+                        <p>${error.message}</p>
+                        <a href="index-firebase.html">العودة للرئيسية</a>
+                    </div>
+                `;
+            }
+        }
+        
+        // مراقبة حالة تسجيل الدخول
+        onAuthStateChanged(auth, async (user) => {
+            currentUser = user;
+            updateUserMenu(user);
+            await loadMovie();
+        });
+        
+        // استيراد الدوال الإضافية من Firebase
+        import { addDoc, deleteDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        window.addDoc = addDoc;
+        window.deleteDoc = deleteDoc;
+        window.setDoc = setDoc;
+    </script>
+</body>
+</html>
